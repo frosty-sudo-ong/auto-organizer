@@ -1,0 +1,6 @@
+const input=document.getElementById('files'), list=document.getElementById('fileList'), btn=document.getElementById('organize'), status=document.getElementById('status');
+input.addEventListener('change',showFiles);
+function showFiles(){const fs=[...input.files];list.textContent=fs.length?fs.map(f=>`• ${f.name}`).join('　'): 'لم تختر أي ملفات بعد';btn.disabled=!fs.length;status.textContent='';}
+document.getElementById('drop').addEventListener('dragover',e=>{e.preventDefault();});
+document.getElementById('drop').addEventListener('drop',e=>{e.preventDefault();input.files=e.dataTransfer.files;showFiles();});
+btn.addEventListener('click',async()=>{if(!input.files.length)return;btn.disabled=true;status.textContent='جارٍ ترتيب الملفات...';try{const data=new FormData();[...input.files].forEach(f=>data.append('files',f));const res=await fetch('/api/organize',{method:'POST',body:data});if(!res.ok)throw new Error(await res.text());const blob=await res.blob();const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='organized-files.zip';a.click();URL.revokeObjectURL(url);status.textContent='تم تجهيز ملفك المرتب!';}catch(e){status.textContent='تعذر الترتيب: '+e.message;}finally{btn.disabled=!input.files.length;}});

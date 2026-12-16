@@ -1,0 +1,15 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap');
+*{box-sizing:border-box}body{margin:0;background:#0b1020;color:#f4f5fb;font-family:'IBM Plex Sans Arabic',Arial,sans-serif}
+header{height:76px;display:flex;align-items:center;justify-content:space-between;padding:0 max(6%,calc((100% - 1100px)/2));border-bottom:1px solid #202943}
+.logo{font-weight:700;font-size:20px}.tag{color:#a9b5d1;border:1px solid #293653;border-radius:30px;padding:7px 14px;font-size:12px}
+main{max-width:900px;margin:auto;padding:65px 22px}.hero{text-align:center;margin-bottom:38px}.eyebrow{color:#9b8cff;font-size:14px}
+h1{font-size:clamp(36px,7vw,60px);margin:10px 0}h1 span{color:#9b8cff}.sub{color:#aab3c8;line-height:1.9}
+.panel{background:#121a2e;border:1px solid #27334f;border-radius:24px;padding:25px;box-shadow:0 20px 70px #0004}
+.drop{min-height:210px;border:2px dashed #465477;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;cursor:pointer;text-align:center}
+.drop:hover{border-color:#a18cff;background:#171f38}.drop input{display:none}.upload{font-size:32px;color:#a18cff;background:#252747;border-radius:50%;width:58px;height:58px;display:grid;place-items:center}
+small{color:#9da9c2}.file-list{padding:18px 4px;color:#b8c2d8;min-height:52px;word-break:break-word}
+button{width:100%;border:0;border-radius:13px;background:#8872f5;color:white;font:600 16px inherit;padding:16px;cursor:pointer}
+button:disabled{opacity:.4;cursor:not-allowed}button span{margin-right:8px}#status{text-align:center;color:#b9c4df;min-height:24px}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:28px}.features div{background:#11192b;border:1px solid #202c45;padding:18px;border-radius:16px;display:flex;flex-direction:column;gap:6px}.features b{color:#9b8cff}
+footer{text-align:center;color:#75819b;font-size:12px;margin-top:32px}
+@media(max-width:600px){main{padding:42px 16px}.features{grid-template-columns:1fr}.panel{padding:15px}}
