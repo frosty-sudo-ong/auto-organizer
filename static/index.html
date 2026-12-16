@@ -1,30 +1,125 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Auto Organizer</title><link rel="stylesheet" href="/static/style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Auto Organizer</title>
+<link rel="stylesheet" href="/static/style.css">
 </head>
+
 <body>
-<header><div class="logo">✦ Auto Organizer</div><span class="tag">منظّم ملفات ذكي</span></header>
+
+<header>
+    <div class="logo">✦ Auto Organizer</div>
+    <span class="tag">منظّم ملفات ذكي</span>
+</header>
+
 <main>
-<section class="hero"><p class="eyebrow">ترتيب أسهل • وقت أقل</p><h1>خلّ ملفاتك <span>مرتّبة</span></h1>
-<p class="sub">ارفع ملفاتك، وسنرتبها في مجلدات حسب نوعها، ثم حمّلها في ملف ZIP واحد.</p></section>
-<section class="panel">
-<label class="drop" id="drop">
-<input id="files" type="file" multiple>
-<span class="upload">↑</span><strong>اسحب ملفاتك هنا أو اضغط للاختيار</strong>
-<small>يمكنك اختيار عدة ملفات • الحد الأقصى 100 MB</small>
-</label>
-<div id="fileList" class="file-list">لم تختر أي ملفات بعد</div>
-<button id="organize" disabled>رتّب الملفات وحمّلها <span>←</span></button>
-<p id="status" role="status"></p>
-</section>
-<section class="features">
-<div><b>01</b><strong>ارفع الملفات</strong><small>اختر الملفات من جهازك</small></div>
-<div><b>02</b><strong>تصنيف تلقائي</strong><small>حسب امتداد ونوع الملف</small></div>
-<div><b>03</b><strong>حمّل النتيجة</strong><small>مجلدات مرتبة داخل ZIP</small></div>
-</section>
-<footer>ملفاتك تُعالج مؤقتاً لإعداد ملف ZIP ولا تُحفظ كمساحة تخزين دائمة.</footer>
+
+    <section class="hero">
+        <p class="eyebrow">ترتيب أسهل • وقت أقل</p>
+        <h1>خلّ ملفاتك <span>مرتّبة</span></h1>
+        <p class="sub">
+            ارفع ملفاتك، وسنرتبها في مجلدات حسب نوعها،
+            ثم حمّلها في ملف ZIP واحد.
+        </p>
+    </section>
+
+    <!-- File Organizer -->
+
+    <section class="panel">
+
+        <h2>File Organizer</h2>
+
+        <label class="drop" id="drop">
+
+            <input id="files" type="file" multiple>
+
+            <span class="upload">↑</span>
+
+            <strong>اسحب ملفاتك هنا أو اضغط للاختيار</strong>
+
+            <small>
+                يمكنك اختيار عدة ملفات • الحد الأقصى 100 MB
+            </small>
+
+        </label>
+
+        <div id="fileList" class="file-list">
+            لم تختر أي ملفات بعد
+        </div>
+
+        <button id="organize" disabled>
+            رتّب الملفات وحمّلها <span>←</span>
+        </button>
+
+        <p id="status" role="status"></p>
+
+    </section>
+
+
+    <!-- Duplicate Finder -->
+
+    <section class="panel" id="duplicatePanel">
+
+        <h2>Duplicate Finder</h2>
+
+        <p class="sub">
+            اكتشف الملفات المكررة والمتطابقة لتوفير مساحة التخزين.
+        </p>
+
+        <div class="duplicate-info">
+            <span>🔍</span>
+            <strong>فحص الملفات المكررة</strong>
+            <small>
+                نقارن محتوى الملفات باستخدام SHA-256
+                لاكتشاف النسخ المتطابقة.
+            </small>
+        </div>
+
+        <button id="findDuplicates" disabled>
+            افحص الملفات المكررة
+        </button>
+
+        <div id="duplicateResults" aria-live="polite"></div>
+
+    </section>
+
+
+    <!-- Features -->
+
+    <section class="features">
+
+        <div>
+            <b>01</b>
+            <strong>ارفع الملفات</strong>
+            <small>اختر الملفات من جهازك</small>
+        </div>
+
+        <div>
+            <b>02</b>
+            <strong>تصنيف تلقائي</strong>
+            <small>حسب امتداد ونوع الملف</small>
+        </div>
+
+        <div>
+            <b>03</b>
+            <strong>حمّل النتيجة</strong>
+            <small>مجلدات مرتبة داخل ZIP</small>
+        </div>
+
+    </section>
+
+
+    <footer>
+        ملفاتك تُعالج مؤقتاً لإعداد ملف ZIP أو فحص التكرار،
+        ولا تُحفظ كمساحة تخزين دائمة.
+    </footer>
+
 </main>
+
 <script src="/static/app.js"></script>
-</body></html>
+
+</body>
+</html>
